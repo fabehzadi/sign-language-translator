@@ -158,12 +158,6 @@ Run the test suite:
 pytest
 ```
 
-## ⚠️ Limitations
-
-The current implementation recognizes a fixed set of isolated alphabet and control gestures. It does not perform full sign language sentence translation or interpret sign language grammar, facial expressions, and motion-based signs.
-
-Recognition performance may also be affected by lighting conditions, camera position, background, and hand placement.
-
 ## 🎯 Project Goals
 
 This project was developed as part of an Artificial Intelligence course to gain practical experience in data analysis, deep learning, CNN architecture design, model evaluation, computer vision, and real-time AI application development.
