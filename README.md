@@ -1,55 +1,172 @@
+# Sign Language Image Recognition and Real-Time Speech Translator
 
-# Terminal-Based Splitwise Simulator
+A real-time American Sign Language (ASL) alphabet recognition system developed using Python, PyTorch, and OpenCV. The project uses a Convolutional Neural Network (CNN) to recognize hand gestures, convert them into text, and optionally read the generated text aloud using Text-to-Speech (TTS).
 
-A terminal-based group expense management application developed in Java, inspired by [Splitwise](https://www.splitwise.com/).
-
-The application helps users manage shared expenses, split costs between group members, track debts, and settle balances within groups.
+The system supports English alphabet recognition (`A-Z`) along with three control labels: `SPACE`, `DEL`, and `NOTHING`.
 
 ## ✨ Features
 
-- **User Management:** User registration, login, input validation, and profile management.
-- **Group Management:** Create groups, manage members, and organize shared expenses.
-- **Expense Management:** Record expenses and split costs equally or unequally among group members.
-- **Debt Calculation:** Automatically calculate debts and credits between users.
-- **Settlement:** Manage and track expense settlements.
-- **Multiple Currencies:** Support for different currencies and currency conversion.
-- **Command-Line Interface:** Interactive terminal-based interface with command processing using Regular Expressions.
+- **CNN-Based Gesture Recognition:** Classifies hand gesture images using a custom CNN architecture implemented with PyTorch.
+- **Dataset Exploration:** Performs Exploratory Data Analysis (EDA) to examine class distributions and visualize image samples.
+- **Image Preprocessing:** Resizes and normalizes input images before feeding them into the neural network.
+- **Model Training and Evaluation:** Trains and evaluates the CNN using training, validation, and test datasets.
+- **Overfitting Prevention:** Applies data augmentation, dropout, and learning-rate scheduling to improve generalization.
+- **Real-Time Webcam Recognition:** Captures hand gestures through a webcam using OpenCV.
+- **Text Generation:** Converts recognized gestures into text, with support for spaces and character deletion.
+- **Text-to-Speech:** Converts finalized text into spoken output using `pyttsx3`.
 
-## 🛠️ Technologies and Concepts
+## 🧠 Model Development
 
-- Java
-- Object-Oriented Programming (OOP)
-- Model-View-Controller (MVC)
-- Java Collections
-- Regular Expressions (Regex)
-- Java Enums and Records
+The project follows a complete machine learning workflow:
+
+### 1. Data Analysis and Preprocessing
+
+- Loading and exploring the labeled sign language image dataset.
+- Analyzing class distributions and visualizing representative samples.
+- Applying image preprocessing and normalization.
+- Splitting the dataset into training, validation, and test sets.
+
+### 2. CNN Architecture and Training
+
+- Designing a custom Convolutional Neural Network with four convolutional layers.
+- Implementing the model using PyTorch.
+- Training with Cross Entropy Loss and the Adam optimizer.
+- Experimenting with different model configurations and hyperparameters.
+- Evaluating performance using Accuracy and Confusion Matrix.
+- Applying Data Augmentation, Dropout, and learning-rate scheduling to reduce overfitting.
+
+### 3. Real-Time Translation
+
+- Capturing webcam frames using OpenCV.
+- Detecting a predefined Region of Interest (ROI) for hand gestures.
+- Preprocessing captured images and passing them to the trained model.
+- Filtering predictions over time to reduce unstable recognition.
+- Building text from recognized characters.
+- Finalizing text sequences after inactivity and converting them into speech.
+
+## 📊 Dataset and Evaluation
+
+- **Dataset Size:** Approximately 87,000 images.
+- **Number of Classes:** 29.
+- **Recognition Categories:** English alphabet letters and control labels.
+- **Evaluation Metrics:** Accuracy and Confusion Matrix.
+- **Test Accuracy:** 99.94% (8,695 correct predictions out of 8,700 test images).
+
+## 🛠️ Technologies and Libraries
+
+- Python
+- PyTorch
+- OpenCV
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- pyttsx3
+- Jupyter Notebook
+- pytest
 
 ## 📁 Project Structure
 
-The project follows the MVC (Model-View-Controller) architectural pattern to separate application logic, data management, and user interaction.
-
-- **Model:** Handles application data and business logic.
-- **View:** Manages terminal-based user interaction.
-- **Controller:** Processes commands and coordinates application operations.
+```text
+sign-language-translator/
+├── models/
+│   └── final_model.pth
+├── notebooks/
+├── reports/
+├── src/
+│   └── sign_translator/
+│       ├── decoding/
+│       ├── inference/
+│       ├── speech/
+│       ├── vision/
+│       ├── app.py
+│       ├── config.py
+│       └── labels.py
+├── tests/
+├── main.py
+└── pyproject.toml
+```
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Java Development Kit (JDK)
-- IntelliJ IDEA or another Java IDE
+- Python 3.11 or newer
+- A working webcam
+- A trained model file at `models/final_model.pth`
 
 ### Installation
 
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/YOUR-USERNAME/Terminal-Based-Splitwise-Simulator.git
+   git clone https://github.com/FDamirchi/sign-language-translator.git
+   cd sign-language-translator
    ```
 
-2. Open the project in your preferred Java IDE.
-3. Build and run the main application class.
+2. Create and activate a virtual environment:
 
+   ```bash
+   python -m venv .venv
+   ```
+
+   Windows:
+
+   ```bash
+   .venv\Scripts\activate
+   ```
+
+   Linux / macOS:
+
+   ```bash
+   source .venv/bin/activate
+   ```
+
+3. Install the project dependencies:
+
+   ```bash
+   python -m pip install --upgrade pip
+   pip install -e ".[model,tts]"
+   ```
+
+### Running the Application
+
+Run the application from the project root:
+
+```bash
+python main.py
+```
+
+Place your hand inside the displayed region of interest and hold the gesture until it is recognized.
+
+Use the supported control gestures to insert a space or delete the previous character.
+
+Press `Q` or `Esc` to exit the application.
+
+## 🧪 Running Tests
+
+Install development dependencies:
+
+```bash
+pip install -e ".[dev,model]"
+```
+
+Run the test suite:
+
+```bash
+pytest
+```
+
+## ⚠️ Limitations
+
+The current implementation recognizes a fixed set of isolated alphabet and control gestures. It does not perform full sign language sentence translation or interpret sign language grammar, facial expressions, and motion-based signs.
+
+Recognition performance may also be affected by lighting conditions, camera position, background, and hand placement.
+
+## 🎯 Project Goals
+
+This project was developed as part of an Artificial Intelligence course to gain practical experience in data analysis, deep learning, CNN architecture design, model evaluation, computer vision, and real-time AI application development.
 
 ## 👨‍💻 Team
 
@@ -59,7 +176,3 @@ Developed by a two-member team as part of the Artificial Intelligence course.
 - Fatemeh Damirchi
 
 **Course:** Artificial Intelligence - Spring 2026
-
-## 🎯 Project Goals
-
-This project was developed to practice object-oriented programming, software architecture, command processing, and group expense management using Java.
