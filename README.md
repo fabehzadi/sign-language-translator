@@ -1,144 +1,65 @@
-# Sign Language Translator
 
-A real-time sign language alphabet recognition application built with Python, OpenCV, and PyTorch. The program reads frames from a webcam, classifies the hand gesture inside a defined region, builds the detected letters into text, and can read the final text aloud using text-to-speech.
+# Terminal-Based Splitwise Simulator
 
-The current model supports the English alphabet (`A-Z`) and three control labels: `SPACE`, `DEL`, and `NOTHING`.
+A terminal-based group expense management application developed in Java, inspired by [Splitwise](https://www.splitwise.com/).
 
-## Features
+The application helps users manage shared expenses, split costs between group members, track debts, and settle balances within groups.
 
-- Real-time webcam input
-- CNN-based gesture classification
-- Configurable region of interest (ROI)
-- Temporal filtering to reduce unstable predictions
-- Text construction using letter and command labels
-- Automatic sequence finalization after inactivity
-- Optional text-to-speech output
-- Mock predictor for development and testing
-- Unit tests for preprocessing, decoding, model loading, and text handling
+## ✨ Features
 
-## Requirements
+- **User Management:** User registration, login, input validation, and profile management.
+- **Group Management:** Create groups, manage members, and organize shared expenses.
+- **Expense Management:** Record expenses and split costs equally or unequally among group members.
+- **Debt Calculation:** Automatically calculate debts and credits between users.
+- **Settlement:** Manage and track expense settlements.
+- **Multiple Currencies:** Support for different currencies and currency conversion.
+- **Command-Line Interface:** Interactive terminal-based interface with command processing using Regular Expressions.
 
-- Python 3.11 or newer
-- A working webcam
-- The trained model file at `models/final_model.pth`
+## 🛠️ Technologies and Concepts
 
-Text-to-speech also requires a speech engine supported by `pyttsx3` on the operating system.
+- Java
+- Object-Oriented Programming (OOP)
+- Model-View-Controller (MVC)
+- Java Collections
+- Regular Expressions (Regex)
+- Java Enums and Records
 
-## Installation
+## 📁 Project Structure
 
-Clone the repository and enter the project directory:
+The project follows the MVC (Model-View-Controller) architectural pattern to separate application logic, data management, and user interaction.
 
-```bash
-git clone https://github.com/FDamirchi/sign-language-translator.git
-cd sign-language-translator
-```
+- **Model:** Handles application data and business logic.
+- **View:** Manages terminal-based user interaction.
+- **Controller:** Processes commands and coordinates application operations.
 
-Create a virtual environment:
+## 🚀 Getting Started
 
-```bash
-python -m venv .venv
-```
+### Prerequisites
 
-Activate it on Windows:
+- Java Development Kit (JDK)
+- IntelliJ IDEA or another Java IDE
 
-```powershell
-.venv\Scripts\activate
-```
+### Installation
 
-Or on Linux and macOS:
+1. Clone the repository:
 
-```bash
-source .venv/bin/activate
-```
+   ```bash
+   git clone https://github.com/YOUR-USERNAME/Terminal-Based-Splitwise-Simulator.git
+   ```
 
-Install the project with the model and text-to-speech dependencies:
+2. Open the project in your preferred Java IDE.
+3. Build and run the main application class.
 
-```bash
-python -m pip install --upgrade pip
-pip install -e ".[model,tts]"
-```
 
-## Running the Application
+## 👨‍💻 Team
 
-Start the program from the repository root:
+Developed by a two-member team as part of the Artificial Intelligence course.
 
-```bash
-python main.py
-```
+- Fatemeh Behzadi Dil
+- Fatemeh Damirchi
 
-Place your hand inside the region shown on the camera window and hold the gesture until it is accepted. Use the command gestures to add a space or delete the previous character.
+**Course:** Artificial Intelligence - Spring 2026
 
-Press `Q` or `Esc` to close the application.
+## 🎯 Project Goals
 
-## How It Works
-
-1. OpenCV captures a frame from the webcam.
-2. The configured region of interest is cropped from the frame.
-3. The image is resized, normalized, and passed to the PyTorch model.
-4. A temporal decoder filters short or low-confidence predictions.
-5. Accepted labels are added to the text buffer.
-6. After a period of inactivity, the sequence is finalized and sent to the speech engine.
-
-The prediction, decoder state, current text, and most recently finalized text are displayed on the camera window.
-
-## Project Structure
-
-```text
-sign-language-translator/
-├── models/                     # Trained model files
-├── notebooks/                  # Experiments and training notebooks
-├── reports/                    # Project report and related assets
-├── src/sign_translator/
-│   ├── decoding/               # Temporal decoding and text handling
-│   ├── inference/              # Model loading and prediction
-│   ├── speech/                 # Text-to-speech backends
-│   ├── vision/                 # Camera, ROI, and display overlay
-│   ├── app.py                  # Main application loop
-│   ├── config.py               # Application configuration
-│   └── labels.py               # Supported model labels
-├── tests/                      # Unit tests
-├── main.py                     # Application entry point
-└── pyproject.toml              # Package and dependency configuration
-```
-
-## Configuration
-
-Default settings are defined in `src/sign_translator/config.py`. The main configurable values include:
-
-- Camera index and resolution
-- ROI position and size
-- Model path and input dimensions
-- Prediction confidence threshold
-- Gesture hold and release times
-- Sequence inactivity timeout
-- Predictor and speech backends
-
-The default predictor uses `models/final_model.pth`. A mock backend is also available for testing application behavior without loading the trained model.
-
-## Tests
-
-Install the development dependencies:
-
-```bash
-pip install -e ".[dev,model]"
-```
-
-Run the test suite:
-
-```bash
-pytest
-```
-
-Run the linter:
-
-```bash
-ruff check .
-```
-
-## Limitations
-
-This project recognizes a fixed set of isolated alphabet and command gestures. It does not currently interpret continuous signing, facial expressions, motion-based signs, or full sign-language grammar. Recognition quality is also affected by lighting, camera position, background, and hand placement.
-
-## License
-
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+This project was developed to practice object-oriented programming, software architecture, command processing, and group expense management using Java.
